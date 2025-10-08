@@ -3,62 +3,73 @@ import BentoCard from "./components/BentoCard";
 
 export default function App() {
   return (
-    <div className="min-h-screen bg-[#0b1220] text-white p-6">
-      <h1 className="text-3xl font-semibold mb-6 text-center">Álbum de Cande</h1>
+    <div className="min-h-screen bg-[#0b1220] text-white p-4 sm:p-6">
+      <h1 className="text-2xl sm:text-3xl font-semibold mb-6 text-center">
+        Nuestro Álbum 
+      </h1>
 
       <BentoGrid>
-        {/* FILA 1 */}
         <BentoCard
-          title="Montaña"
-          img="https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=1200&q=80"
-          span="md:col-span-3 md:row-span-2"
+          id="card-1"
+          title="Donde Todo Empezó..."
+          videoUrl="https://res.cloudinary.com/dmyur4mrr/video/upload/v1759959607/Adobe_Express_-_1752a6b9-2c62-4f79-80bd-a4692122b840_k2i4lx_eaiub8.mp4"
+          span="lg:col-span-12"
         />
         <BentoCard
-          title="Ciudad"
-          img="https://images.unsplash.com/photo-1467269204594-9661b134dd2b?w=1200&q=80"
-          span="md:col-span-4 md:row-span-2"
+          id="card-2"
+          title="Soy Más de Invierno, Solo Amo la Playa Si Estás Tú"
+          img="https://res.cloudinary.com/dmyur4mrr/image/upload/v1759949296/IMG_6656_zggerg.jpg"
+          span="lg:col-span-6"
         />
         <BentoCard
-          title="Degradé"
-          img="https://picsum.photos/seed/grad/1600/900"
-          span="md:col-span-5 md:row-span-2"
-        />
-
-        {/* FILA 2 */}
-        <BentoCard
-          title="Aqua"
-          img="https://picsum.photos/seed/aqua/900/900"
-          span="md:col-span-4 md:row-span-5"
+          id="card-3"
+          title="Los Amores de Mi Vida"
+          img="https://res.cloudinary.com/dmyur4mrr/image/upload/v1759949124/IMG_4030_w6hon5.jpg"
+          span="lg:col-span-6"
         />
         <BentoCard
-          title="Violet"
-          img="https://picsum.photos/seed/violet/900/900"
-          span="md:col-span-5 md:row-span-2"
+          title="La Mujer Más Sexi del Planeta"
+          img="https://res.cloudinary.com/dmyur4mrr/image/upload/v1759948567/IMG_6650_d17zoy.jpg"
+          span="lg:col-span-4"
         />
         <BentoCard
-          title="Rosa"
-          img="https://picsum.photos/seed/pink/900/900"
-          span="md:col-span-3 md:row-span-2"
-        />
-
-        {/* FILA 3 */}
-        <BentoCard
-          title="Magenta"
-          img="https://picsum.photos/seed/magenta/1400/900"
-          span="md:col-span-5 md:row-span-3"
+          id="card-4"
+          title="Burgas y a Ti, Lo Único que Necesito"
+          img="https://res.cloudinary.com/dmyur4mrr/image/upload/v1759949114/IMG_2496_blastj.jpg"
+          span="lg:col-span-4"
         />
         <BentoCard
-          title="Blue"
-          img="https://picsum.photos/seed/blue/900/900"
-          span="md:col-span-3 md:row-span-3"
+          id="card-5"
+          title="Salir Contigo es Único"
+          img="https://res.cloudinary.com/dmyur4mrr/image/upload/v1759949108/IMG_1408_qekl0y.jpg"
+          span="lg:col-span-4"
+        />
+        
+        <BentoCard
+          id="card-6"
+          title="Las Jodas Solo Son Lindas Si Estas Tu"
+          videoUrl="https://res.cloudinary.com/dmyur4mrr/video/upload/v1759948566/e53ffa4adb6c4788b6252c8181e1726c_zidrj0.mp4"
+          span="lg:col-span-7"
         />
         <BentoCard
-          
-          title="Central grande"
-          img="https://picsum.photos/seed/center/1800/900"
-          span="md:col-span-12 md:row-span-2"
+          id="card-7"
+          title="Primer Despedida"
+          img="https://res.cloudinary.com/dmyur4mrr/image/upload/v1759949118/IMG_2891_hcta2h.jpg"
+          span="lg:col-span-5"
         />
-      </BentoGrid>
+        <BentoCard
+          id="card-8"
+          title="Donut City, Nuestro Lugar"
+          img="https://res.cloudinary.com/dmyur4mrr/image/upload/v1759948563/IMG_4504_fwuf5b.jpg"
+          span="lg:col-span-5 "
+        />
+        <BentoCard
+          id="card-9"
+          title="Donut City, Nuestro Lugar"
+          img=" https://res.cloudinary.com/dmyur4mrr/image/upload/v1759949266/6fe4e804-0eb0-46f5-8fec-21850633d871_okawmu.jpg"
+          span="lg:col-span-7 "
+        />
+       </BentoGrid>
     </div>
   );
 }
