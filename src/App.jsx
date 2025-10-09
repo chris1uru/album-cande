@@ -1,12 +1,23 @@
+// src/App.jsx
+import { motion } from "framer-motion";
 import BentoGrid from "./components/BentoGrid";
 import BentoCard from "./components/BentoCard";
 
 export default function App() {
   return (
     <div className="min-h-screen bg-[#0b1220] text-white p-4 sm:p-6">
-      <h1 className="text-2xl sm:text-3xl font-semibold mb-6 text-center">
-        Nuestro Álbum 
-      </h1>
+      <motion.h1
+        initial={{ opacity: 0, y: -30 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ 
+          duration: 0.8, 
+          type: "spring", 
+          damping: 15 
+        }}
+        className="text-2xl sm:text-3xl font-semibold mb-6 text-center"
+      >
+        Nuestro Álbum 💕
+      </motion.h1>
 
       <BentoGrid>
         <BentoCard
@@ -61,15 +72,15 @@ export default function App() {
           id="card-8"
           title="Donut City, Nuestro Lugar"
           img="https://res.cloudinary.com/dmyur4mrr/image/upload/v1759948563/IMG_4504_fwuf5b.jpg"
-          span="lg:col-span-5 "
+          span="lg:col-span-5"
         />
         <BentoCard
           id="card-9"
           title="Donut City, Nuestro Lugar"
-          img=" https://res.cloudinary.com/dmyur4mrr/image/upload/v1759949266/6fe4e804-0eb0-46f5-8fec-21850633d871_okawmu.jpg"
-          span="lg:col-span-7 "
+          img="https://res.cloudinary.com/dmyur4mrr/image/upload/v1759949266/6fe4e804-0eb0-46f5-8fec-21850633d871_okawmu.jpg"
+          span="lg:col-span-7"
         />
-       </BentoGrid>
+      </BentoGrid>
     </div>
   );
 }
