@@ -1,5 +1,6 @@
 // src/components/BentoCard.jsx
 import { useState } from "react";
+import { AnimatePresence } from "framer-motion";
 import ModalComentario from "./ModalComentario";
 
 export default function BentoCard({ id, img, title, span = "", videoUrl = "" }) {
@@ -53,7 +54,6 @@ export default function BentoCard({ id, img, title, span = "", videoUrl = "" }) 
         ) : (
           <div className="h-full w-full bg-gradient-to-br from-fuchsia-500 to-violet-600" />
         )}
-
         {title && (
           <div className="absolute inset-x-0 bottom-0 p-3 text-white/95 bg-gradient-to-t from-black/60 to-transparent text-xs sm:text-sm backdrop-blur-[1px]">
             {title}
@@ -61,13 +61,15 @@ export default function BentoCard({ id, img, title, span = "", videoUrl = "" }) 
         )}
       </div>
 
-      {/* MODAL */}
-      {isModalOpen && (
-        <ModalComentario
-          title={title}
-          onClose={() => setIsModalOpen(false)}
-        />
-      )}
+      {/* MODAL con AnimatePresence */}
+      <AnimatePresence>
+        {isModalOpen && (
+          <ModalComentario
+            title={title}
+            onClose={() => setIsModalOpen(false)}
+          />
+        )}
+      </AnimatePresence>
     </>
   );
 }
