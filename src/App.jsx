@@ -1,18 +1,81 @@
 // src/App.jsx
+import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import BentoGrid from "./components/BentoGrid";
 import BentoCard from "./components/BentoCard";
 
 export default function App() {
+  const [loading, setLoading] = useState(true);
+  const [dots, setDots] = useState("");
+
+  // Simula tiempo de carga
+  useEffect(() => {
+    const timer = setTimeout(() => setLoading(false), 3000);
+    return () => clearTimeout(timer);
+  }, []);
+
+  // Anima los puntos suspensivos
+  useEffect(() => {
+    if (!loading) return;
+    const interval = setInterval(() => {
+      setDots((prev) => (prev.length < 3 ? prev + "." : ""));
+    }, 500);
+    return () => clearInterval(interval);
+  }, [loading]);
+
+  if (loading) {
+    return (
+      <div className="fixed inset-0 flex flex-col items-center justify-center bg-[#0b1220]/90 backdrop-blur-md text-white z-50">
+        {/* Mariposas girando */}
+        <motion.div
+          className="relative w-40 h-40 flex items-center justify-center"
+          animate={{ rotate: 360 }}
+          transition={{ repeat: Infinity, duration: 6, ease: "linear" }}
+        >
+          <motion.span
+            className="absolute text-4xl"
+            style={{ top: "0%", left: "50%", transform: "translateX(-50%)" }}
+          >
+            🦋
+          </motion.span>
+          <motion.span
+            className="absolute text-4xl"
+            style={{ bottom: "0%", left: "50%", transform: "translateX(-50%) rotate(180deg)" }}
+          >
+            🦋
+          </motion.span>
+          <motion.span
+            className="absolute text-4xl"
+            style={{ left: "0%", top: "50%", transform: "translateY(-50%) rotate(90deg)" }}
+          >
+            🦋
+          </motion.span>
+          <motion.span
+            className="absolute text-4xl"
+            style={{ right: "0%", top: "50%", transform: "translateY(-50%) rotate(-90deg)" }}
+          >
+            🦋
+          </motion.span>
+        </motion.div>
+
+        {/* Texto animado */}
+        <p className="mt-6 text-lg text-center text-pink-300 font-light tracking-wide">
+          Nuestros más lindos recuerdos están cargando{dots}
+        </p>
+      </div>
+    );
+  }
+
+  // Pantalla principal del álbum
   return (
     <div className="min-h-screen bg-[#0b1220] text-white p-4 sm:p-6">
       <motion.h1
         initial={{ opacity: 0, y: -30 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ 
-          duration: 0.8, 
-          type: "spring", 
-          damping: 15 
+        transition={{
+          duration: 0.8,
+          type: "spring",
+          damping: 15,
         }}
         className="text-2xl sm:text-3xl font-semibold mb-6 text-center"
       >
@@ -55,10 +118,9 @@ export default function App() {
           img="https://res.cloudinary.com/dmyur4mrr/image/upload/v1759949108/IMG_1408_qekl0y.jpg"
           span="lg:col-span-4"
         />
-        
         <BentoCard
           id="card-6"
-          title="Las Jodas Solo Son Lindas Si Estas Tu"
+          title="Las Jodas Solo Son Lindas Si Estás Tú"
           videoUrl="https://res.cloudinary.com/dmyur4mrr/video/upload/v1759948566/e53ffa4adb6c4788b6252c8181e1726c_zidrj0.mp4"
           span="lg:col-span-7"
         />
